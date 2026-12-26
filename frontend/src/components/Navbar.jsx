@@ -38,7 +38,7 @@ export default function Navbar() {
           <div className="subnav-group left">
             <a href="#categories"><Menu size={18} /> All categories</a>
             <a href="#suppliers">Verified manufacturers</a>
-            <a href="#dropshipping">Dropshipping</a>
+            <a href="#worldwide">Dropshipping</a>
           </div>
           <div className="subnav-group">
             <a href="#about">About Neon</a>

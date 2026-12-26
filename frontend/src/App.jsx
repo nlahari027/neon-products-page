@@ -7,6 +7,7 @@ import Business from "./components/Business";
 import Trust from "./components/Trust";
 import Smart from "./components/Smart";
 import Dashboards from "./components/Dashboards";
+import Join from "./components/Join";
 import { ScrollTools } from "./components/Extras";
 
 export default function App() {
@@ -23,6 +24,7 @@ export default function App() {
         <Trust />
         <Smart />
         <Dashboards />
+        <Join />
       </main>
     </>
   );
