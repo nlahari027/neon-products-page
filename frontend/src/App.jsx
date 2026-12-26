@@ -4,6 +4,7 @@ import Marketplace from "./components/Marketplace";
 import Trade from "./components/Trade";
 import Explorer from "./components/Explorer";
 import Business from "./components/Business";
+import Trust from "./components/Trust";
 import { ScrollTools } from "./components/Extras";
 
 export default function App() {
@@ -17,6 +18,7 @@ export default function App() {
         <Trade />
         <Explorer />
         <Business />
+        <Trust />
       </main>
     </>
   );
