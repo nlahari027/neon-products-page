@@ -21,7 +21,10 @@ export default function Navbar() {
           </label>
           <label className="locale">
             <Globe size={20} />
-            <select aria-label="Language and currency" value={locale} onChange={(e) => setLocale(e.target.value)}>
+            <select aria-label="Language and currency" value={locale} onChange={(e) => {
+              setLocale(e.target.value);
+              window.dispatchEvent(new CustomEvent("neon-lang", { detail: e.target.value.split("-")[0] }));
+            }}>
               {["English-INR", "English-USD", "Hindi-INR"].map((l) => <option key={l}>{l}</option>)}
             </select>
           </label>

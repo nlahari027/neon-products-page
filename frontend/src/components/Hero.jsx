@@ -1,8 +1,13 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Camera, FileText, Search, X, Sparkles } from "lucide-react";
 import useTypewriter from "./useTypewriter";
 import "./Hero.css";
 
+const COPY = {
+  English: ["Discover products from suppliers worldwide", "Source, compare and enquire across export and import categories.", "Explore Products", "Request a Quote"],
+  Hindi: ["दुनिया भर के आपूर्तिकर्ताओं से उत्पाद खोजें", "निर्यात और आयात श्रेणियों में खोजें, तुलना करें और पूछताछ करें।", "उत्पाद देखें", "कोटेशन माँगें"],
+  Telugu: ["ప్రపంచవ్యాప్త సరఫరాదారుల ఉత్పత్తులను కనుగొనండి", "ఎగుమతి, దిగుమతి విభాగాలలో వెతకండి, పోల్చండి, విచారించండి.", "ఉత్పత్తులు చూడండి", "కొటేషన్ అడగండి"],
+};
 const TABS = ["Products", "Manufacturers", "Worldwide"];
 const SUGGESTIONS = ["Industrial machinery", "Basmati rice", "Solar panels", "Cotton garments", "Shipping containers"];
 const WORDS = ["Shipping", "Basmati rice", "Solar panels", "CNC machines", "Cotton T-shirts", "Aluminium ingots"];
@@ -19,6 +24,13 @@ export default function Hero() {
   const [open, setOpen] = useState(false);
   const [recent, setRecent] = useState(loadRecent);
   const [status, setStatus] = useState("");
+  const [lang, setLang] = useState("English");
+  useEffect(() => {
+    const change = (e) => setLang(e.detail);
+    window.addEventListener("neon-lang", change);
+    return () => window.removeEventListener("neon-lang", change);
+  }, []);
+  const [title, lead, explore, request] = COPY[lang];
   const imageInput = useRef(null);
   const fileInput = useRef(null);
   const typed = useTypewriter(WORDS);
@@ -31,12 +43,19 @@ export default function Hero() {
     try { localStorage.setItem("neon-recent", JSON.stringify(next)); } catch { /* storage unavailable */ }
     setQuery(term);
     setOpen(false);
+    window.dispatchEvent(new CustomEvent("neon-search", { detail: term }));
     setStatus(`Searching ${tab.toLowerCase()} for “${term}”${aiMode ? " with AI Mode" : ""}`);
   }
 
   function pickFile(e) {
     const file = e.target.files[0];
-    if (file) setStatus(`Selected file: ${file.name}`);
+    if (file?.type.startsWith("image/")) {
+      window.dispatchEvent(new CustomEvent("neon-image", { detail: file }));
+    } else if (file?.type === "text/plain") {
+      file.text().then((text) => runSearch(text.slice(0, 200)));
+    } else if (file) {
+      setStatus("Only .txt files can be searched for now.");
+    }
     e.target.value = "";
   }
 
@@ -95,11 +114,11 @@ export default function Hero() {
         </form>
         <p className="status" role="status">{status}</p>
 
-        <h1>Discover products from suppliers worldwide</h1>
-        <p className="lead">Source, compare and enquire across export and import categories.</p>
+        <h1>{title}</h1>
+        <p className="lead">{lead}</p>
         <div className="ctas">
-          <a href="#categories" className="cta solid">Explore Products</a>
-          <a href="#rfq" className="cta">Request a Quote</a>
+          <a href="#categories" className="cta solid">{explore}</a>
+          <a href="#rfq" className="cta">{request}</a>
         </div>
       </div>
     </section>

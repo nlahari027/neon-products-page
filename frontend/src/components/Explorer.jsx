@@ -38,6 +38,12 @@ export default function Explorer() {
     return () => window.removeEventListener("neon-viewed", listen);
   }, []);
 
+  useEffect(() => {
+    if (compare.length < 2) return;
+    const entry = detailed.filter((p) => compare.includes(p.id)).map((p) => p.name).join(" vs ");
+    save("neon-compare-history", [entry, ...load("neon-compare-history").filter((h) => h !== entry)].slice(0, 5));
+  }, [compare]);
+
   const toggleWish = (productId) => {
     const next = wish.includes(productId) ? wish.filter((x) => x !== productId) : [...wish, productId];
     setWish(next); save("neon-wishlist", next);
