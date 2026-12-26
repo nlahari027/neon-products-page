@@ -1,7 +1,6 @@
 import { useState } from "react";
 import Reveal from "./Reveal";
 import ProductCard from "./ProductCard";
-import ProductModal from "./ProductModal";
 import { categories, products } from "../data/catalog";
 import "./Marketplace.css";
 
@@ -16,23 +15,17 @@ function save(key, value) {
 export default function Marketplace() {
   const [category, setCategory] = useState("");
   const [views, setViews] = useState(() => load("neon-views", {}));
-  const [enquiries, setEnquiries] = useState(() => load("neon-enquiries", []));
+  
   const [lastId, setLastId] = useState(() => load("neon-last", null));
-  const [modal, setModal] = useState(null);
 
   const view = (product) => {
     const next = { ...views, [product.id]: (views[product.id] || 0) + 1 };
     setViews(next); save("neon-views", next);
     setLastId(product.id); save("neon-last", product.id);
-    setModal({ product, mode: "view" });
+    window.location.hash = `#/product/${product.id}`;
   };
-  const quote = (product) => setModal({ product, mode: "quote" });
-  const submit = (product, form) => {
-    const next = [...enquiries, { ...form, productId: product.id, date: new Date().toISOString() }];
-    setEnquiries(next); save("neon-enquiries", next);
-  };
-
-  const asked = (p) => enquiries.filter((e) => e.productId === p.id).length;
+  const quote = (product) => { window.location.hash = `#/quote/${product.id}`; };
+  const asked = (p) => load("neon-trade-enquiries", []).filter((e) => e.subject === `Quotation: ${p.name}`).length;
   const seen = (p) => views[p.id] || 0;
   const score = (p) => seen(p) + asked(p) * 3;
   const active = products.filter((p) => score(p) > 0).sort((a, b) => score(b) - score(a));
@@ -51,13 +44,11 @@ export default function Marketplace() {
     </div>
   );
   const pick = (name) => {
-    setCategory(name === category ? "" : name);
-    document.getElementById("featured").scrollIntoView();
+    window.location.hash = `#/category/${categories.findIndex((c) => c.name === name)}`;
   };
 
   return (
     <>
-      <p className="demo wrap">Demo data: products and suppliers shown here are samples.</p>
       <Reveal id="categories">
         <h2>Product categories</h2>
         <div className="cats">
@@ -93,7 +84,6 @@ export default function Marketplace() {
         <p className="filter">{last ? `Because you viewed ${last.name}` : "A starting selection for you"}</p>
         {grid(recommended)}
       </Reveal>
-      {modal && <ProductModal key={`${modal.product.id}-${modal.mode}`} {...modal} onClose={() => setModal(null)} onQuote={quote} onSubmit={submit} />}
     </>
   );
 }

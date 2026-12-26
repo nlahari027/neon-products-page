@@ -5,7 +5,7 @@ import { categories } from "../data/catalog";
 import "./Join.css";
 
 const person = [["name", "Your name"], ["email", "Email", "email"], ["company", "Company name"]];
-const forms = [
+export const forms = [
   { id: "buyer", title: "Become a buyer", action: "Create buyer account", fields: [...person, ["country", "Country"]] },
   { id: "supplier", title: "Become a supplier", action: "Register as supplier", fields: [...person, ["country", "Country of operation"], ["products", "Products you make or trade"]] },
   { id: "sell", title: "Sell your products on NEON", action: "Submit product for approval", fields: [["name", "Product name"], ["stock", "Stock quantity", "number"], ["company", "Company name"], ["email", "Email", "email"]] },
@@ -14,7 +14,7 @@ const forms = [
   { id: "contact", title: "Contact our trade team", action: "Request consultation", fields: [...person, ["message", "Your enquiry"]] },
 ];
 
-const faqs = [
+export const faqs = [
   ["How do I source a product?", "Search or browse the catalogue, or send a product sourcing request."],
   ["How does a supplier register?", "Fill in the supplier form. Profiles must be checked before they are shown as verified."],
   ["What are the export and import steps?", "Enquiry, quotation, order confirmation, documentation, shipping and delivery."],
@@ -25,7 +25,7 @@ const faqs = [
   ["How do payments work?", "Payment terms are agreed with the supplier and confirmed in writing."],
 ];
 
-function JoinForm({ form }) {
+export function JoinForm({ form }) {
   const [message, setMessage] = useState("");
   function submit(e) {
     e.preventDefault();
@@ -33,7 +33,7 @@ function JoinForm({ form }) {
     const key = form.id === "sell" ? "neon-listings" : `neon-${form.id}`;
     save(key, [...load(key), { ...data, id: Date.now() }]);
     e.currentTarget.reset();
-    setMessage("Saved on this device. It will be sent once the backend is connected.");
+    setMessage("Your request is saved in this browser.");
   }
   return (
     <form className="form-card" onSubmit={submit}>

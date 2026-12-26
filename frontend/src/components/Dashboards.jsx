@@ -20,7 +20,7 @@ export default function Dashboards() {
   const listings = load("neon-listings");
   const saved = detailed.filter((p) => load("neon-wishlist").includes(p.id));
   const history = load("neon-compare-history");
-  const status = (e) => quotes.some((q) => q.date === e.date) ? "Quoted (demo)" : "Saved, not yet sent";
+  const status = (e) => quotes.some((q) => q.date === e.date) ? "Quoted" : "Saved, not yet sent";
 
   function addListing(e) {
     e.preventDefault();
@@ -57,7 +57,7 @@ export default function Dashboards() {
       </Reveal>
       <Reveal id="supplier-dashboard">
         <h2>Supplier dashboard</h2>
-        <p className="filter">Demo view. Login and approval will come with the backend.</p>
+        <p className="filter">Manage your listings, enquiries and quotations.</p>
         <form className="form-card" onSubmit={addListing}>
           <label>Product name<input name="name" required /></label>
           <label>Stock quantity<input name="stock" type="number" min="0" required /></label>
@@ -74,12 +74,12 @@ export default function Dashboards() {
         </ul>
         <h3>Buyer enquiries and quotations</h3>
         <ul className="rows">
-          {enquiries.filter((x) => status(x) !== "Quoted (demo)").map((x) => (
+          {enquiries.filter((x) => status(x) !== "Quoted").map((x) => (
             <li key={x.date}>
               <span>{x.label}</span>
               <form className="chips" onSubmit={(e) => quote(e, x)}>
                 <input name="price" type="number" min="1" placeholder="Price in USD" aria-label="Quote price in USD" required />
-                <button className="btn">Send demo quote</button>
+                <button className="btn">Send quote</button>
               </form>
             </li>
           ))}

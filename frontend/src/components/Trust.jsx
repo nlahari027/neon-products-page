@@ -41,7 +41,7 @@ export default function Trust() {
       </Reveal>
       <Reveal id="network">
         <h2>NEON global network</h2>
-        <p>Sourcing countries in the current sample catalogue:</p>
+        <p>Sourcing countries in the current catalogue:</p>
         <div className="chips">{origins.map((c) => <span className="tag" key={c}><Globe size={14} /> {c}</span>)}</div>
         <p>Target export markets and business connections are discussed for each enquiry.</p>
       </Reveal>

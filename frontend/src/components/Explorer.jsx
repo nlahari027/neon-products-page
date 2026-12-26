@@ -95,7 +95,7 @@ export default function Explorer() {
           {input("spec", "Specification or material", "text")}
           <button className="btn" onClick={() => setFilters(empty)}>Clear filters</button>
         </div>
-        <p className="filter">{results.length} products. Prices are indicative samples, not quotations.</p>
+        <p className="filter">{results.length} products. Prices are indicative, not quotations.</p>
         <ul className="results">
           {results.map((x) => (
             <li key={x.id}>
@@ -163,7 +163,7 @@ export default function Explorer() {
 
       <Reveal id="availability">
         <h2>Product availability</h2>
-        <Facts rows={[["Status", p.availability], ["Production lead time", `About ${p.lead} days (sample)`], ["Estimated dispatch", "Confirmed after order"]]} />
+        <Facts rows={[["Status", p.availability], ["Production lead time", `About ${p.lead} days`], ["Estimated dispatch", "Confirmed after order"]]} />
       </Reveal>
 
       <Reveal id="wishlist">

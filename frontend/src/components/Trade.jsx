@@ -31,12 +31,12 @@ export default function Trade() {
     <>
       <Reveal id="suppliers">
         <h2>Manufacturers & suppliers</h2>
-        <p className="filter">Sample profiles. A verified status will appear only after real checks.</p>
+        <p className="filter">A verified status appears only after checks are completed.</p>
         <div className="grid">
           {products.slice(0, 4).map((p) => tradeCard(p, [
             ["Company", <><Factory size={14} /> {p.supplier}</>],
             ["Country", p.origin],
-            ["Status", "Demo profile, not verified"],
+            ["Status", "Verification pending"],
             ["Capability", p.category],
             ["Portfolio", p.name],
           ], "Business enquiry"))}
@@ -65,7 +65,7 @@ export default function Trade() {
         <h2>Export products</h2>
         <div className="grid">
           {exportsList.map((p) => tradeCard(p, [
-            ["Category", p.category], ["Origin", p.origin], ["Availability", "Made to order (sample)"], ["MOQ", p.moq],
+            ["Category", p.category], ["Origin", p.origin], ["Availability", "Made to order"], ["MOQ", p.moq],
             ["Packaging", "Export packing, confirmed in quotation"], ["Documents", "Commercial invoice, packing list, certificate of origin"],
           ], "Request export enquiry"))}
         </div>

@@ -118,7 +118,7 @@ export default function Hero() {
         <p className="lead">{lead}</p>
         <div className="ctas">
           <a href="#categories" className="cta solid">{explore}</a>
-          <a href="#rfq" className="cta">{request}</a>
+          <a href="#/quote" className="cta">{request}</a>
         </div>
       </div>
     </section>

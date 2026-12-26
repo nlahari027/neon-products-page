@@ -1,0 +1,30 @@
+.page{padding:28px 0 60px;min-height:70vh;animation:page-in .35s ease}
+.page h1{font-size:clamp(22px,3vw,32px);margin:18px 0 22px}
+.page h2{margin:30px 0 14px}
+.page .intro{max-width:70ch;margin-bottom:22px}
+.back{display:inline-flex;align-items:center;gap:6px}
+@keyframes page-in{from{opacity:0;transform:translateX(24px)}}
+
+.pill,.subnav-group a,.signin,.cart,.locale,.tabs .tab,.tabs .ai,.search-actions .search-actions-btn,.search-actions button:not(.search-btn),.footer-base button{border:1px solid var(--line);border-radius:30px;padding:8px 14px}
+.topbar .pill,.topbar .signin,.topbar .cart,.topbar .locale{border-color:#ffffffaa;transition:background .25s}
+.topbar .signin:hover,.topbar .cart:hover{background:#ffffff33}
+.topbar .pill{display:flex;align-items:center;gap:8px;background:#fff;color:var(--navy)}
+.subnav-inner{padding:8px 0}
+.subnav-group{gap:10px}
+.left{gap:10px}
+.left a+a{border-left:1px solid var(--line);padding-left:14px}
+.subnav-group a:hover,.search-actions button:not(.search-btn):hover{border-color:var(--orange);background:#fff4e3}
+.tabs .tab,.tabs .ai{background:#fff;border-bottom:1px solid var(--line);padding:8px 16px}
+.tabs .tab.active{background:var(--orange);border-color:var(--orange);color:#fff}
+.tabs .ai.on{border-color:var(--orange);background:#fff4e3}
+.search-actions .with-file{padding-left:14px}
+.flag{width:22px;height:15px;flex:none;outline:1px solid #0002}
+.country{position:relative}
+.country small{color:#6b688a}
+.country ul{position:absolute;right:0;top:calc(100% + 6px);z-index:30;list-style:none;background:#fff;color:var(--navy);border-radius:12px;padding:6px;box-shadow:0 12px 30px #15104a33;min-width:190px}
+.country li button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:8px}
+.country li button:hover{background:#fff4e3}
+a.btn,a.cat{display:inline-flex;align-items:center;justify-content:center}
+a.cat{flex-direction:column;text-align:center}
+main>section.section+section.section{border-top:1px solid var(--line)}
+.section h2::after{content:"";display:block;width:54px;height:4px;border-radius:4px;background:var(--orange);margin-top:8px}

@@ -22,5 +22,5 @@ const rows = [
 
 export const detailed = products.map((p, i) => {
   const [subcategory, price, moqNumber, availability, lead, material, packaging, weight] = rows[i];
-  return { ...p, subcategory, price, moqNumber, availability, lead, material, packaging, weight, model: `SAMPLE-${p.id}` };
+  return { ...p, subcategory, price, moqNumber, availability, lead, material, packaging, weight, model: `NX-${p.id}` };
 });

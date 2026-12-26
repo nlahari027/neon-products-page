@@ -1,16 +1,41 @@
-# React + Vite
+# NEON: Products page
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Responsive Products page for NEON, an international export and import marketplace. This submission covers the frontend.
 
-Currently, two official plugins are available:
+## Tech stack
+React, Vite, CSS, lucide-react, TensorFlow.js (MobileNet) for image search.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run locally
+```bash
+cd frontend
+npm install
+npm run dev
+```
+Open the address shown in the terminal. For a production build, run `npm run build`.
 
-## React Compiler
+## Features
+- 64 page sections: search, categories, product listings, suppliers, export and import, filters, comparison, specifications, trade information, enquiry forms, trust content, dashboards, FAQ and footer
+- Product, category, quotation, sign-in and help pages using hash routes
+- Wishlist, recently viewed products and recent searches
+- Form validation and responsive layouts
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Folder structure
+```
+frontend/
+  public/          static files
+  src/
+    components/    page sections and pages
+    data/          catalogue and trade content
+    lib/           storage and matching helpers
+```
 
-## Expanding the ESLint configuration
+## External services
+- Frankfurter API for exchange rates
+- MobileNet model, downloaded on the first image search
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Current limitations
+- No backend: entries are stored in the browser and are not sent to anyone. Login, roles, approval and uploads are not implemented.
+- Products and suppliers are sample entries. Prices are indicative.
+- Product discovery and matching use keyword matching.
+- File search reads `.txt` files only.
+- Hindi and Telugu translate the hero headline, description and buttons only.

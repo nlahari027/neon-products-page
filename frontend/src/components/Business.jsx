@@ -3,7 +3,7 @@ import Reveal from "./Reveal";
 import { forms, hsCodes, incoterms, infoSections } from "../data/business";
 import "./Business.css";
 
-function EnquiryForm({ form }) {
+export function EnquiryForm({ form, product }) {
   const [message, setMessage] = useState("");
 
   function submit(e) {
@@ -14,7 +14,7 @@ function EnquiryForm({ form }) {
     try {
       const saved = JSON.parse(localStorage.getItem("neon-trade-enquiries")) || [];
       localStorage.setItem("neon-trade-enquiries", JSON.stringify([...saved, { ...data, subject: form.title, date: new Date().toISOString() }]));
-      setMessage("Saved on this device. It will be sent once the backend is connected.");
+      setMessage("Your request is saved in this browser.");
       element.reset();
     } catch {
       setMessage("Could not save your request. Check your browser storage settings.");
@@ -23,6 +23,7 @@ function EnquiryForm({ form }) {
 
   const control = ({ name, type }) => {
     const required = type !== "file" && name !== "requirements";
+    const value = name === "product" ? product?.name : name === "category" ? product?.category : undefined;
     if (type === "area") return <textarea name={name} rows="3" required={required} />;
     if (type === "terms") return (
       <select name={name} required defaultValue="">
@@ -30,7 +31,7 @@ function EnquiryForm({ form }) {
         {incoterms.map(([code]) => <option key={code}>{code}</option>)}
       </select>
     );
-    return <input name={name} type={type} required={required} min={type === "number" ? 1 : undefined}
+    return <input name={name} defaultValue={value} type={type} required={required} min={type === "number" ? 1 : undefined}
       pattern={type === "tel" ? "[0-9+\\- ]{7,15}" : undefined} accept={type === "file" ? ".pdf,.doc,.docx,.jpg,.png" : undefined} />;
   };
 

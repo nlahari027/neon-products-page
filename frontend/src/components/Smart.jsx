@@ -64,7 +64,7 @@ export default function Smart() {
   const item = detailed[sheet - 1];
 
   function download() {
-    const body = [item.name, `Model: ${item.model}`, `Category: ${item.category}`, `Specification: ${item.spec}`, `Material: ${item.material}`, `Origin: ${item.origin}`, `MOQ: ${item.moq}`, `Packaging: ${item.packaging}`, "Sample data. Not a quotation."].join("\n");
+    const body = [item.name, `Model: ${item.model}`, `Category: ${item.category}`, `Specification: ${item.spec}`, `Material: ${item.material}`, `Origin: ${item.origin}`, `MOQ: ${item.moq}`, `Packaging: ${item.packaging}`, "Not a quotation."].join("\n");
     const link = document.createElement("a");
     link.href = URL.createObjectURL(new Blob([body], { type: "text/plain" }));
     link.download = `${item.model}.txt`;
@@ -125,7 +125,7 @@ export default function Smart() {
             <div className="info" key={p.id}><h3>{p.name}</h3><p>Indicative {currency} {(p.price * (rates[currency] || 1)).toFixed(2)}</p></div>
           ))}
         </div>
-        <p className="filter">{rateNote} Prices are samples, not confirmed quotations.</p>
+        <p className="filter">{rateNote} Prices are indicative, not confirmed quotations.</p>
       </Reveal>
 
       <Reveal id="language">

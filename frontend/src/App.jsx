@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Marketplace from "./components/Marketplace";
@@ -8,14 +9,30 @@ import Trust from "./components/Trust";
 import Smart from "./components/Smart";
 import Dashboards from "./components/Dashboards";
 import Join from "./components/Join";
+import Pages from "./components/Pages";
 import { ScrollTools } from "./components/Extras";
 
 export default function App() {
+  const [hash, setHash] = useState(window.location.hash);
+  const isPage = hash.startsWith("#/");
+
+  useEffect(() => {
+    const change = () => setHash(window.location.hash);
+    window.addEventListener("hashchange", change);
+    return () => window.removeEventListener("hashchange", change);
+  }, []);
+
+  useEffect(() => {
+    if (isPage) window.scrollTo({ top: 0, behavior: "instant" });
+    else if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash, isPage]);
+
   return (
     <>
       <ScrollTools />
       <Navbar />
-      <main>
+      {isPage && <Pages route={hash} />}
+      <main hidden={isPage}>
         <Hero />
         <Marketplace />
         <Trade />

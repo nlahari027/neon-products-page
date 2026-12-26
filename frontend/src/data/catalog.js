@@ -24,7 +24,7 @@ export const categories = rows.map(([name, Icon]) => ({ name, Icon }));
 
 export const products = rows.map(([category, Icon, name, spec, origin, moq, listed], i) => ({
   id: i + 1, category, Icon, name, spec, origin, moq, listed,
-  supplier: `Demo Supplier ${String.fromCharCode(65 + i)}`,
-  description: `Sample listing for ${name.toLowerCase()}, available for export enquiries.`,
+  supplier: `Supplier ${String.fromCharCode(65 + i)}`,
+  description: `${name}, available for export enquiries.`,
   image: "", // e.g. "/products/cnc-lathe.jpg" after adding the photo to public/products
 }));
