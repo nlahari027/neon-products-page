@@ -1,9 +1,11 @@
 import { useRef, useState } from "react";
 import { Camera, FileText, Search, X, Sparkles } from "lucide-react";
+import useTypewriter from "./useTypewriter";
 import "./Hero.css";
 
 const TABS = ["Products", "Manufacturers", "Worldwide"];
 const SUGGESTIONS = ["Industrial machinery", "Basmati rice", "Solar panels", "Cotton garments", "Shipping containers"];
+const WORDS = ["Shipping", "Basmati rice", "Solar panels", "CNC machines", "Cotton T-shirts", "Aluminium ingots"];
 
 function loadRecent() {
   try { return JSON.parse(localStorage.getItem("neon-recent")) || []; }
@@ -19,6 +21,7 @@ export default function Hero() {
   const [status, setStatus] = useState("");
   const imageInput = useRef(null);
   const fileInput = useRef(null);
+  const typed = useTypewriter(WORDS);
 
   function runSearch(text) {
     const term = text.trim();
@@ -61,7 +64,7 @@ export default function Hero() {
           <div className="search-row">
             <input
               value={query}
-              placeholder="Shipping"
+              placeholder={typed}
               aria-label="Search products"
               onFocus={() => setOpen(true)}
               onChange={(e) => { setQuery(e.target.value); setOpen(true); }}

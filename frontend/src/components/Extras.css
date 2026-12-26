@@ -1,0 +1,10 @@
+.ticker{overflow:hidden;background:var(--navy);color:#fff;padding:14px 0;white-space:nowrap}
+.ticker-track{display:flex;width:max-content;animation:slide 60s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker ul{display:flex;list-style:none}
+.ticker li{display:flex;align-items:center;gap:8px;padding:0 24px;font-size:14px}
+.ticker svg{color:var(--orange)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--orange-deep);transform-origin:left;z-index:20}
+.to-top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:#fff;box-shadow:0 8px 20px #15104a33;z-index:20}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none}.ticker{overflow-x:auto}}
