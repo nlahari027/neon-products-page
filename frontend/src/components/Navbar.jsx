@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Globe, ShoppingCart, User, Menu } from "lucide-react";
+import { House, Globe, ShoppingCart, User, Menu } from "lucide-react";
 import CountryPicker from "./CountryPicker";
 import "./Navbar.css";
 
@@ -10,6 +10,7 @@ export default function Navbar() {
     <header>
       <div className="topbar">
         <div className="wrap topbar-inner">
+          <a href="#home" className="home" aria-label="Home" title="Home" onClick={() => window.scrollTo({ top: 0 })}><House size={22} /></a>
           <CountryPicker />
           <label className="locale">
             <Globe size={20} />

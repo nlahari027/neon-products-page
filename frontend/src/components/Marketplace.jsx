@@ -68,6 +68,7 @@ export default function Marketplace() {
         <h2>Popular products</h2>
         {active.length ? grid(active.slice(0, 4), (p) => `${seen(p)} views, ${asked(p)} enquiries`)
           : <p>View or enquire about a product and it will appear here.</p>}
+        <p className="filter">Discover next: {recommended.slice(0, 3).map((p) => <button key={p.id} className="btn" onClick={() => view(p)}>{p.name}</button>)}</p>
         {popularCats.length > 0 && <p className="filter">Popular categories: {popularCats.map((c) => <button key={c} className="btn" onClick={() => pick(c)}>{c}</button>)}</p>}
       </Reveal>
       <Reveal id="trending">

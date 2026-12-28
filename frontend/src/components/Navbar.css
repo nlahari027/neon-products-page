@@ -18,3 +18,5 @@
   .topbar-inner{gap:12px;justify-content:space-between;flex-wrap:wrap;padding:10px 0}
   .cart{border:0;padding:0}
 }
+.home{margin-right:auto;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fff;color:var(--orange-deep);transition:transform .2s}
+.home:hover{transform:scale(1.1)}

@@ -7,3 +7,6 @@
 .tile svg{flex:none;color:var(--orange-deep);transition:transform .3s}
 .tile:hover svg{transform:translateX(6px)}
 @keyframes slide-in{from{opacity:0;transform:translateX(-20px)}}
+.tile small{display:block;font-weight:400;font-size:13px;margin-top:4px;color:#6b688a}
+.destination{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;font-weight:600}
+.destination select{padding:8px;border:1px solid #ddd;border-radius:8px}

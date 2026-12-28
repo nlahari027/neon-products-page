@@ -2,8 +2,8 @@ import { useState } from "react";
 import { Factory, MapPin, ArrowRight } from "lucide-react";
 import Reveal from "./Reveal";
 import EnquiryModal from "./EnquiryModal";
-import { products } from "../data/catalog";
-import { showcases } from "../data/trade";
+import { detailed as products } from "../data/details";
+import { showcases, about } from "../data/trade";
 import "./Trade.css";
 
 const countries = [...new Set(products.map((p) => p.origin))];
@@ -13,6 +13,7 @@ const importsList = products.filter((p) => p.origin !== "India").slice(0, 4);
 export default function Trade() {
   const [country, setCountry] = useState("India");
   const [subject, setSubject] = useState(null);
+  const [destination, setDestination] = useState("United Arab Emirates");
   const local = products.filter((p) => p.origin === country);
 
   const tradeCard = (p, rows, action) => (
@@ -50,23 +51,28 @@ export default function Trade() {
             <button key={c} className={c === country ? "btn solid" : "btn"} onClick={() => setCountry(c)}><MapPin size={13} /> {c}</button>
           ))}
         </div>
+        <label className="destination">Export destination
+          <select value={destination} onChange={(e) => setDestination(e.target.value)}>
+            {["United Arab Emirates", "United States", "United Kingdom", "Germany", "Japan", "India", "Other"].map((d) => <option key={d}>{d}</option>)}
+          </select>
+        </label>
         <ul className="rows" key={country}>
           {local.map((p) => (
             <li key={p.id}>
               <span><strong>{p.name}</strong> from {p.supplier}, {p.origin}</span>
-              <button className="btn" onClick={() => setSubject(`${p.name} from ${country}`)}>Source this product</button>
+              <button className="btn" onClick={() => setSubject(`${p.name} from ${country} to ${destination}`)}>Source this product</button>
             </li>
           ))}
         </ul>
-        <p className="filter">Export destinations are confirmed with each supplier during enquiry.</p>
+        <p className="filter">Each supplier confirms whether it can ship to your destination.</p>
       </Reveal>
 
       <Reveal id="export">
         <h2>Export products</h2>
         <div className="grid">
           {exportsList.map((p) => tradeCard(p, [
-            ["Category", p.category], ["Origin", p.origin], ["Availability", "Made to order"], ["MOQ", p.moq],
-            ["Packaging", "Export packing, confirmed in quotation"], ["Documents", "Commercial invoice, packing list, certificate of origin"],
+            ["Category", p.category], ["Origin", p.origin], ["Availability", p.availability], ["MOQ", p.moq],
+            ["Packaging", `${p.packaging}, export packing confirmed in quotation`], ["Documents", "Commercial invoice, packing list, certificate of origin"],
           ], "Request export enquiry"))}
         </div>
       </Reveal>
@@ -86,7 +92,7 @@ export default function Trade() {
           <h2>{s.title}</h2>
           <div className="tiles">
             {s.items.map((item) => (
-              <button className="tile" key={item} onClick={() => setSubject(item)}>{item}<ArrowRight size={18} /></button>
+              <button className="tile" key={item} onClick={() => setSubject(item)}><span>{item}<small>{about[item]}</small></span><ArrowRight size={18} /></button>
             ))}
           </div>
           {s.note && <p className="filter">{s.note}</p>}

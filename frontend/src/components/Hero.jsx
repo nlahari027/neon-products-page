@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Camera, FileText, Search, X, Sparkles } from "lucide-react";
 import useTypewriter from "./useTypewriter";
+import readDocument from "../lib/readDocument";
 import "./Hero.css";
 
 const COPY = {
@@ -51,10 +52,15 @@ export default function Hero() {
     const file = e.target.files[0];
     if (file?.type.startsWith("image/")) {
       window.dispatchEvent(new CustomEvent("neon-image", { detail: file }));
-    } else if (file?.type === "text/plain") {
-      file.text().then((text) => runSearch(text.slice(0, 200)));
     } else if (file) {
-      setStatus("Only .txt files can be searched for now.");
+      setStatus(`Reading ${file.name}…`);
+      readDocument(file)
+        .then((text) => {
+          if (!text.trim()) return setStatus("No readable text was found in this file.");
+          setStatus(`Showing matches for ${file.name}`);
+          window.dispatchEvent(new CustomEvent("neon-search", { detail: text.slice(0, 2000) }));
+        })
+        .catch(() => setStatus("Could not read this file. Use a PDF, DOCX or TXT file."));
     }
     e.target.value = "";
   }
@@ -71,7 +77,11 @@ export default function Hero() {
             AI Mode <sup><Sparkles size={12} /> AI</sup>
           </button>
           {TABS.map((t) => (
-            <button key={t} className={tab === t ? "tab active" : "tab"} onClick={() => setTab(t)}>{t}</button>
+            <button key={t} className={tab === t ? "tab active" : "tab"} onClick={() => {
+              setTab(t);
+              if (t === "Manufacturers") window.location.hash = "suppliers";
+              if (t === "Worldwide") window.location.hash = "worldwide";
+            }}>{t}</button>
           ))}
         </div>
 
@@ -98,7 +108,7 @@ export default function Hero() {
             <button type="submit" className="search-btn"><Search size={20} /> Search</button>
           </div>
           <input ref={imageInput} type="file" accept="image/*" hidden onChange={pickFile} />
-          <input ref={fileInput} type="file" accept=".pdf,.doc,.docx,.txt" hidden onChange={pickFile} />
+          <input ref={fileInput} type="file" accept=".pdf,.docx,.txt" hidden onChange={pickFile} />
 
           {open && matches.length > 0 && (
             <ul className="suggestions">
