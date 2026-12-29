@@ -3,6 +3,8 @@ import { Heart } from "lucide-react";
 import Reveal from "./Reveal";
 import EnquiryModal from "./EnquiryModal";
 import { detailed } from "../data/details";
+import Gallery from "./Gallery";
+import { hsCodes } from "../data/business";
 import "./Explorer.css";
 
 const unique = (key) => [...new Set(detailed.map((p) => p[key]))];
@@ -21,6 +23,7 @@ const Facts = ({ rows }) => (
 
 export default function Explorer() {
   const [filters, setFilters] = useState(empty);
+  const [sort, setSort] = useState("name");
   const [id, setId] = useState(1);
   const [compare, setCompare] = useState([]);
   const [wish, setWish] = useState(() => load("neon-wishlist"));
@@ -59,7 +62,8 @@ export default function Explorer() {
     (!f.origin || p.origin === f.origin) && (!f.supplierCountry || p.origin === f.supplierCountry) &&
     (!f.availability || p.availability === f.availability) && f.status !== "Verified" &&
     (!f.price || (p.price !== null && p.price <= Number(f.price))) && (!f.moq || p.moqNumber <= Number(f.moq)) &&
-    `${p.spec} ${p.material}`.toLowerCase().includes(f.spec.toLowerCase()));
+    `${p.spec} ${p.material}`.toLowerCase().includes(f.spec.toLowerCase()))
+    .sort((a, b) => sort === "moq" ? a.moqNumber - b.moqNumber : sort === "price" ? (a.price ?? 1e9) - (b.price ?? 1e9) : a.name.localeCompare(b.name));
 
   const set = (key) => (e) => setFilters({ ...f, [key]: e.target.value });
   const select = (key, label, options) => (
@@ -77,7 +81,7 @@ export default function Explorer() {
   const p = detailed.find((x) => x.id === id);
   const compared = detailed.filter((x) => compare.includes(x.id));
   const saved = detailed.filter((x) => wish.includes(x.id));
-  const compareRows = [["Specifications", "spec"], ["Material", "material"], ["Grade", null], ["Origin", "origin"], ["MOQ", "moq"], ["Packaging", "packaging"], ["Supplier", "supplier"], ["Availability", "availability"], ["Lead time (days)", "lead"]];
+  const compareRows = [["Specifications", "spec"], ["Material", "material"], ["Grade", null], ["Origin", "origin"], ["MOQ", "moq"], ["Packaging", "packaging"], ["Supplier", "supplier"], ["Availability", "availability"], ["Lead time (days)", "lead"], ["HS heading", "hs"], ["Delivery terms", "terms"]];
 
   return (
     <>
@@ -93,12 +97,17 @@ export default function Explorer() {
           {input("price", "Max price (USD)", "number")}
           {input("moq", "Max MOQ", "number")}
           {input("spec", "Specification or material", "text")}
+          <label>Sort by<select value={sort} onChange={(e) => setSort(e.target.value)}>
+            <option value="name">Name</option><option value="price">Lowest price</option><option value="moq">Lowest MOQ</option>
+          </select></label>
           <button className="btn" onClick={() => setFilters(empty)}>Clear filters</button>
         </div>
         <p className="filter">{results.length} products. Prices are indicative, not quotations.</p>
         <ul className="results">
           {results.map((x) => (
             <li key={x.id}>
+              <img className="thumb" src={x.image} alt={x.name} loading="lazy" />
+              <span className="meta"><span>{x.origin}</span><span>MOQ {x.moq}</span><span>{x.availability}</span></span>
               <span><strong>{x.name}</strong><br />{x.price === null ? "Price on request" : `Indicative USD ${x.price}`}</span>
               <label><input type="checkbox" checked={compare.includes(x.id)} disabled={!compare.includes(x.id) && compare.length === 4}
                 onChange={() => setCompare(compare.includes(x.id) ? compare.filter((c) => c !== x.id) : [...compare, x.id])} /> Compare</label>
@@ -116,9 +125,9 @@ export default function Explorer() {
         {compared.length < 2 ? <p>Tick “Compare” on two to four products above.</p> : (
           <div className="table-wrap">
             <table>
-              <thead><tr><th>Detail</th>{compared.map((x) => <th key={x.id}>{x.name}</th>)}</tr></thead>
+              <thead><tr><th>Detail</th>{compared.map((x) => <th key={x.id}><img src={x.image} alt="" />{x.name}</th>)}</tr></thead>
               <tbody>{compareRows.map(([label, key]) => (
-                <tr key={label}><th>{label}</th>{compared.map((x) => <td key={x.id}>{key ? x[key] : "On request"}</td>)}</tr>
+                <tr key={label}><th>{label}</th>{compared.map((x) => <td key={x.id}>{key === "hs" ? hsCodes[x.id - 1][1] : key === "terms" ? "Incoterms 2020, agreed per quotation" : key ? x[key] : "On request"}</td>)}</tr>
               ))}</tbody>
             </table>
           </div>
@@ -128,7 +137,7 @@ export default function Explorer() {
       <Reveal id="preview">
         <h2>Product details preview</h2>
         <div className="preview" key={p.id}>
-          <div className="card-media">{p.image ? <img src={p.image} alt={p.name} /> : <p.Icon size={90} strokeWidth={1.2} />}</div>
+          <Gallery key={p.id} product={p} />
           <div>
             <h3>{p.name}</h3>
             <p>{p.description}</p>

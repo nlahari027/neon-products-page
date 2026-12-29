@@ -6,6 +6,7 @@ import { forms as tradeForms } from "../data/business";
 import { load, save } from "../lib/store";
 import { EnquiryForm } from "./Business";
 import { JoinForm, forms, faqs } from "./Join";
+import Gallery from "./Gallery";
 import "./Pages.css";
 
 const join = (id) => <JoinForm form={forms.find((f) => f.id === id)} />;
@@ -51,7 +52,7 @@ function Product({ p }) {
   useEffect(() => { window.dispatchEvent(new CustomEvent("neon-viewed", { detail: p.id })); }, [p.id]);
   return (
     <div className="preview">
-      <div className="card-media">{p.image ? <img src={p.image} alt={p.name} /> : <p.Icon size={100} strokeWidth={1.2} />}</div>
+      <Gallery product={p} />
       <div>
         <p>{p.description}</p>
         <dl className="facts">

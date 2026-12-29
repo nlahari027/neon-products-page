@@ -26,5 +26,5 @@ export const products = rows.map(([category, Icon, name, spec, origin, moq, list
   id: i + 1, category, Icon, name, spec, origin, moq, listed,
   supplier: `Supplier ${String.fromCharCode(65 + i)}`,
   description: `${name}, available for export enquiries.`,
-  image: `/products/${i + 1}.svg`,
+  image: `/products/${i + 1}.jpg`,
 }));

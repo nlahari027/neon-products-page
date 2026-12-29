@@ -11,6 +11,8 @@ import Dashboards from "./components/Dashboards";
 import Join from "./components/Join";
 import Pages from "./components/Pages";
 import { ScrollTools } from "./components/Extras";
+import QuickNav from "./components/QuickNav";
+import "./polish.css";
 
 export default function App() {
   const [hash, setHash] = useState(window.location.hash);
@@ -34,6 +36,7 @@ export default function App() {
       {isPage && <Pages route={hash} />}
       <main hidden={isPage}>
         <Hero />
+        <QuickNav />
         <Marketplace />
         <Trade />
         <Explorer />
