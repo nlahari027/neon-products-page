@@ -1,0 +1,11 @@
+import { Heart } from "lucide-react";
+import { toggleSaved, useSaved } from "../lib/saved";
+
+export default function SaveButton({ id }) {
+  const on = useSaved().includes(id);
+  return (
+    <button type="button" className={on ? "btn save on" : "btn save"} aria-pressed={on} onClick={() => toggleSaved(id)}>
+      <Heart size={15} fill={on ? "currentColor" : "none"} /> {on ? "Saved" : "Save for later"}
+    </button>
+  );
+}
