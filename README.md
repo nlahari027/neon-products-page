@@ -78,4 +78,3 @@ The included pictures are original illustrations. `node scripts/fetch-photos.mjs
 - Discovery and matching use keyword matching. Image search recognises general objects only.
 - Document search reads PDF (first five pages), DOCX and TXT.
 - Translation is machine translation, needs internet and sends page text to Google. The endpoint is unofficial and may be rate-limited or stop working. Search matches English words only.
-- No automated tests.
