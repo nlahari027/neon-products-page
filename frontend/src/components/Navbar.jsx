@@ -1,10 +1,13 @@
 import { useState } from "react";
 import { House, Globe, ShoppingCart, User, Menu } from "lucide-react";
 import CountryPicker from "./CountryPicker";
+import { LANGUAGES, currentLanguage, setLanguage } from "../lib/language";
+import { useCart } from "../lib/cart";
 import "./Navbar.css";
 
 export default function Navbar() {
-  const [locale, setLocale] = useState("English-INR");
+  const cart = useCart();
+  const [lang, setLang] = useState(currentLanguage);
 
   return (
     <header>
@@ -14,14 +17,11 @@ export default function Navbar() {
           <CountryPicker />
           <label className="locale">
             <Globe size={20} />
-            <select aria-label="Language and currency" value={locale} onChange={(e) => {
-              setLocale(e.target.value);
-              window.dispatchEvent(new CustomEvent("neon-lang", { detail: e.target.value.split("-")[0] }));
-            }}>
-              {["English-INR", "English-USD", "Hindi-INR"].map((l) => <option key={l}>{l}</option>)}
+            <select className="notranslate" aria-label="Language" value={lang} onChange={(e) => { setLang(e.target.value); setLanguage(e.target.value); }}>
+              {LANGUAGES.map(([code, label]) => <option key={code} value={code}>{label}-INR</option>)}
             </select>
           </label>
-          <a href="#/saved" className="cart" aria-label="Saved products"><ShoppingCart size={21} /></a>
+          <a href="#/cart" className="cart" aria-label="Cart"><ShoppingCart size={21} />{cart.length > 0 && <b className="badge notranslate" key={cart.length}>{cart.length}</b>}</a>
           <a href="#/signin" className="signin"><User size={20} /> Sign In</a>
           <a href="#/register" className="create">Create account</a>
         </div>

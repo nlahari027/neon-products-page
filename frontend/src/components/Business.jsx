@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Reveal from "./Reveal";
 import { forms, hsCodes, incoterms, infoSections } from "../data/business";
+import CountrySelect, { COUNTRY_FIELDS } from "./CountrySelect";
 import "./Business.css";
 
 export function EnquiryForm({ form, product }) {
@@ -24,6 +25,7 @@ export function EnquiryForm({ form, product }) {
   const control = ({ name, type }) => {
     const required = type !== "file" && name !== "requirements";
     const value = name === "product" ? product?.name : name === "category" ? product?.category : undefined;
+    if (COUNTRY_FIELDS.includes(name)) return <CountrySelect name={name} />;
     if (type === "area") return <textarea name={name} rows="3" required={required} />;
     if (type === "terms") return (
       <select name={name} required defaultValue="">

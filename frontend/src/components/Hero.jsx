@@ -1,14 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Camera, FileText, Search, X, Sparkles } from "lucide-react";
+import { products } from "../data/catalog";
+import { currentLanguage } from "../lib/language";
 import useTypewriter from "./useTypewriter";
 import readDocument from "../lib/readDocument";
 import "./Hero.css";
 
-const COPY = {
-  English: ["Discover products from suppliers worldwide", "Source, compare and enquire across export and import categories.", "Explore Products", "Request a Quote"],
-  Hindi: ["दुनिया भर के आपूर्तिकर्ताओं से उत्पाद खोजें", "निर्यात और आयात श्रेणियों में खोजें, तुलना करें और पूछताछ करें।", "उत्पाद देखें", "कोटेशन माँगें"],
-  Telugu: ["ప్రపంచవ్యాప్త సరఫరాదారుల ఉత్పత్తులను కనుగొనండి", "ఎగుమతి, దిగుమతి విభాగాలలో వెతకండి, పోల్చండి, విచారించండి.", "ఉత్పత్తులు చూడండి", "కొటేషన్ అడగండి"],
-};
+const COPY = ["Discover products from suppliers worldwide", "Source, compare and enquire across export and import categories.", "Explore Products", "Request a Quote"];
 const TABS = ["Products", "Manufacturers", "Worldwide"];
 const SUGGESTIONS = ["Industrial machinery", "Basmati rice", "Solar panels", "Cotton garments", "Shipping containers"];
 const WORDS = ["Shipping", "Basmati rice", "Solar panels", "CNC machines", "Cotton T-shirts", "Aluminium ingots"];
@@ -25,13 +23,13 @@ export default function Hero() {
   const [open, setOpen] = useState(false);
   const [recent, setRecent] = useState(loadRecent);
   const [status, setStatus] = useState("");
-  const [lang, setLang] = useState("English");
+  const [title, lead, explore, request] = COPY;
+  const [lang, setLang] = useState(currentLanguage);
   useEffect(() => {
-    const change = (e) => setLang(e.detail);
+    const change = () => setLang(currentLanguage());
     window.addEventListener("neon-lang", change);
     return () => window.removeEventListener("neon-lang", change);
   }, []);
-  const [title, lead, explore, request] = COPY[lang];
   const imageInput = useRef(null);
   const fileInput = useRef(null);
   const typed = useTypewriter(WORDS);
@@ -39,6 +37,7 @@ export default function Hero() {
   function runSearch(text) {
     const term = text.trim();
     if (!term) return setStatus("Type a product, category or keyword to search.");
+    if (term.length < 2) return setStatus("Enter at least 2 characters.");
     const next = [term, ...recent.filter((r) => r !== term)].slice(0, 5);
     setRecent(next);
     try { localStorage.setItem("neon-recent", JSON.stringify(next)); } catch { /* storage unavailable */ }
@@ -50,7 +49,9 @@ export default function Hero() {
 
   function pickFile(e) {
     const file = e.target.files[0];
-    if (file?.type.startsWith("image/")) {
+    if (file && (!file.size || file.size > 5 * 1024 * 1024)) {
+      setStatus("Choose a file that is not empty and is under 5 MB.");
+    } else if (file?.type.startsWith("image/")) {
       window.dispatchEvent(new CustomEvent("neon-image", { detail: file }));
     } else if (file) {
       setStatus(`Reading ${file.name}…`);
@@ -68,6 +69,9 @@ export default function Hero() {
   const matches = query
     ? SUGGESTIONS.filter((s) => s.toLowerCase().includes(query.toLowerCase()))
     : [...new Set([...recent, ...SUGGESTIONS])].slice(0, 6);
+
+  const term = query.trim().toLowerCase();
+  const live = term ? products.filter((p) => `${p.name} ${p.category} ${p.spec}`.toLowerCase().includes(term)).slice(0, 5) : [];
 
   return (
     <section className="hero" id="home">
@@ -93,7 +97,7 @@ export default function Hero() {
           <div className="search-row">
             <input
               value={query}
-              placeholder={typed}
+              placeholder={lang === "en" ? typed : "Search products"}
               aria-label="Search products"
               onFocus={() => setOpen(true)}
               onChange={(e) => { setQuery(e.target.value); setOpen(true); }}
@@ -110,8 +114,15 @@ export default function Hero() {
           <input ref={imageInput} type="file" accept="image/*" hidden onChange={pickFile} />
           <input ref={fileInput} type="file" accept=".pdf,.docx,.txt" hidden onChange={pickFile} />
 
-          {open && matches.length > 0 && (
+          {open && matches.length + live.length > 0 && (
             <ul className="suggestions">
+              {live.map((p) => (
+                <li key={p.id}>
+                  <button type="button" className="live" onClick={() => { setOpen(false); window.location.hash = `#/product/${p.id}`; }}>
+                    <img src={p.image} alt="" /> <span>{p.name}<small>{p.origin}</small></span>
+                  </button>
+                </li>
+              ))}
               {matches.map((m) => (
                 <li key={m}>
                   <button type="button" onClick={() => runSearch(m)}>

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Reveal from "./Reveal";
 import { detailed } from "../data/details";
 import { match } from "../lib/store";
+import { LANGUAGES, setLanguage } from "../lib/language";
 import "./Smart.css";
 
 const Results = ({ list, empty }) => list.length === 0 ? <p className="filter">{empty}</p> : (
@@ -131,9 +132,7 @@ export default function Smart() {
       <Reveal id="language">
         <h2>Language support</h2>
         <div className="chips">
-          {[["English", "English"], ["Hindi", "हिन्दी"], ["Telugu", "తెలుగు"]].map(([key, label]) => (
-            <button className="btn" key={key} onClick={() => { window.dispatchEvent(new CustomEvent("neon-lang", { detail: key })); window.scrollTo({ top: 0 }); }}>{label}</button>
-          ))}
+          {LANGUAGES.map(([code, label]) => <button className="btn notranslate" key={code} onClick={() => setLanguage(code)}>{label}</button>)}
         </div>
       </Reveal>
     </>

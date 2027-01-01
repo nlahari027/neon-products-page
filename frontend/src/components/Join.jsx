@@ -2,6 +2,7 @@ import { useState } from "react";
 import Reveal from "./Reveal";
 import { load, save } from "../lib/store";
 import { categories } from "../data/catalog";
+import CountrySelect, { COUNTRY_FIELDS } from "./CountrySelect";
 import "./Join.css";
 
 const person = [["name", "Your name"], ["email", "Email", "email"], ["company", "Company name"]];
@@ -31,6 +32,7 @@ export function JoinForm({ form }) {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget));
     const key = form.id === "sell" ? "neon-listings" : `neon-${form.id}`;
+    if (form.id === "buyer" && load(key).some((u) => u.email.toLowerCase() === data.email.toLowerCase())) return setMessage("An account with this email already exists. Sign in instead.");
     save(key, [...load(key), { ...data, id: Date.now() }]);
     e.currentTarget.reset();
     setMessage("Your request is saved in this browser.");
@@ -38,7 +40,11 @@ export function JoinForm({ form }) {
   return (
     <form className="form-card" onSubmit={submit}>
       {form.fields.map(([name, label, type = "text"]) => (
-        <label key={name}>{label}<input name={name} type={type} required min={type === "number" ? 0 : undefined} /></label>
+        <label key={name}>{label}
+          {COUNTRY_FIELDS.includes(name) ? <CountrySelect name={name} />
+            : name === "message" ? <textarea name={name} rows="3" required />
+              : <input name={name} type={type} required min={type === "number" ? 0 : undefined} />}
+        </label>
       ))}
       <button className="btn solid full">{form.action}</button>
       <p className="full" role="status">{message}</p>

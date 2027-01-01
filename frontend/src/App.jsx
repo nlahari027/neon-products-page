@@ -12,6 +12,7 @@ import Join from "./components/Join";
 import Pages from "./components/Pages";
 import { ScrollTools } from "./components/Extras";
 import QuickNav from "./components/QuickNav";
+import Toast from "./components/Toast";
 import "./polish.css";
 
 export default function App() {
@@ -32,6 +33,7 @@ export default function App() {
   return (
     <>
       <ScrollTools />
+      <Toast />
       <Navbar />
       {isPage && <Pages route={hash} />}
       <main hidden={isPage}>

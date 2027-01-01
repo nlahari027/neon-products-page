@@ -42,3 +42,50 @@ th img{display:block;width:100%;max-width:160px;border-radius:8px;margin-bottom:
 .thumbs [aria-pressed="true"]{border-color:var(--orange)}
 @media(max-width:420px){.card dl{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.reveal.shown *,.section h2::after{animation:none!important}}
+.suggestions{max-height:340px;overflow-y:auto}
+.suggestions .live{display:flex;align-items:center;gap:12px}
+.live img{width:56px;height:38px;object-fit:cover;border-radius:6px}
+.card-media img,.thumb{filter:saturate(1.05);transition:transform .5s}
+#filters .results li:hover .thumb{transform:scale(1.05)}
+.skiptranslate iframe,#goog-gt-tt{display:none!important}
+body{top:0!important}
+.page{width:100%;max-width:none;padding:0 max(4%,calc((100% - 1100px)/2)) 70px;background:linear-gradient(180deg,#fff1d9,#fffaf2 260px,#fff)}
+.page h1{position:relative;padding-left:18px;border-left:6px solid var(--orange)}
+.page .back{margin-top:20px;background:#fff}
+.form-card{max-width:860px;margin-inline:auto;background:#fff;border:1px solid #ffe0ad;border-top:6px solid var(--orange);border-radius:22px;box-shadow:0 20px 50px #fe990126;animation:pop-up .5s ease backwards}
+.page .form-card input,.page .form-card select,.page .form-card textarea,.section .form-card input,.section .form-card select,.section .form-card textarea{background:#fffaf2;border:1.5px solid #ead9bb;border-radius:12px;padding:12px 14px;transition:.25s}
+.form-card :is(input,select,textarea):focus{outline:0;border-color:var(--orange)!important;background:#fff!important;box-shadow:0 0 0 4px #fe990133;transform:translateY(-1px)}
+.form-card [aria-invalid="true"]{border-color:#c62828!important;animation:shake .3s}
+.form-card [aria-invalid="false"]{border-color:#2e7d32!important}
+.error{color:#c62828;font-size:12px;font-weight:600;animation:pop-up .25s ease}
+.form-card .btn.solid{justify-self:stretch;padding:14px;font-size:15px;background:linear-gradient(90deg,#ff8a00,var(--orange-deep));border:0}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.save{display:inline-flex;align-items:center;gap:6px}
+.save.on{background:#fff4e3;color:var(--orange-deep)}
+.save.on svg{animation:beat .45s ease}
+@keyframes beat{50%{transform:scale(1.7)}}
+.cart{position:relative}
+.badge{position:absolute;top:-6px;right:-6px;min-width:20px;border-radius:20px;background:#fff;color:var(--orange-deep);font-size:11px;text-align:center;animation:beat .45s ease}
+.toast-area{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:50}
+.toast{display:flex;align-items:center;gap:8px;white-space:nowrap;padding:12px 20px;border-radius:30px;background:var(--navy);color:#fff;font-size:14px;box-shadow:0 10px 30px #15104a55;animation:pop-up .35s ease}
+@media(prefers-reduced-motion:reduce){.form-card,.toast,.badge,.save svg{animation:none!important}}
+
+.cart-list{list-style:none;padding:0;display:grid;gap:12px}
+.cart-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px;border:1px solid #f1dfc4;border-radius:14px;animation:pop-up .35s both}
+.cart-row img{width:96px;height:72px;object-fit:cover;border-radius:10px}
+.cart-row>div{flex:1;min-width:160px}
+.cart-row input{width:110px;display:block}
+.btn:active{transform:scale(.96)}
+@media(prefers-reduced-motion:reduce){.cart-row{animation:none}}
+
+.buy{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.buy .btn{flex:1;display:inline-flex;justify-content:center;align-items:center;gap:6px;white-space:nowrap}
+.buy .add{background:linear-gradient(90deg,#ff8a00,#ff4d00);color:#fff;border-color:transparent}
+/* Cards swing down like unloaded cargo, and a plane tracks your scroll. */
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+.card,.cat,.info{animation:cargo linear both;animation-timeline:view();animation-range:entry 0% entry 70%;transform-origin:top center}
+.grid>:nth-child(even),.cats>:nth-child(even){--swing:7deg}
+body::after{content:"✈";position:fixed;top:2px;left:0;z-index:998;font-size:24px;color:#ff6a00;pointer-events:none;animation:fly linear both;animation-timeline:scroll(root)}
+}}
+@keyframes cargo{from{opacity:0;translate:0 90px;rotate:var(--swing,-7deg);scale:.85}}
+@keyframes fly{to{left:calc(100% - 24px)}}

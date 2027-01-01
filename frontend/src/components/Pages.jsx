@@ -7,6 +7,8 @@ import { load, save } from "../lib/store";
 import { EnquiryForm } from "./Business";
 import { JoinForm, forms, faqs } from "./Join";
 import Gallery from "./Gallery";
+import Cart from "./Cart";
+import SaveButton from "./SaveButton";
 import "./Pages.css";
 
 const join = (id) => <JoinForm form={forms.find((f) => f.id === id)} />;
@@ -23,6 +25,7 @@ function Cards({ list, empty }) {
           <div className="card-actions">
             <button className="btn solid" onClick={() => go(`#/quote/${p.id}`)}>Request a Quote</button>
             <button className="btn" onClick={() => go(`#/product/${p.id}`)}>View Details</button>
+            <SaveButton id={p.id} />
           </div>
         </div>
       </article>
@@ -58,7 +61,10 @@ function Product({ p }) {
         <dl className="facts">
           {[["Category", p.category], ["Specifications", p.spec], ["Material", p.material], ["Origin", p.origin], ["Supplier", p.supplier], ["MOQ", p.moq], ["Packaging", p.packaging], ["Availability", p.availability]].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
         </dl>
-        <button className="btn solid" onClick={() => go(`#/quote/${p.id}`)}>Request a Quote</button>
+        <div className="card-actions">
+          <button className="btn solid" onClick={() => go(`#/quote/${p.id}`)}>Request a Quote</button>
+          <SaveButton id={p.id} />
+        </div>
       </div>
     </div>
   );
@@ -78,7 +84,8 @@ export default function Pages({ route }) {
     categories: ["All categories", <div className="cats">{categories.map(({ name: n, Icon }, i) => <a className="cat" key={n} href={`#/category/${i}`}><Icon size={28} />{n}</a>)}</div>],
     manufacturers: ["Manufacturers and suppliers", <Cards list={detailed} />],
     dropshipping: ["Dropshipping", <><p className="intro">Tell us what you sell and where your customers are. Suppliers confirm whether they can ship single orders.</p>{join("assistance")}</>],
-    saved: ["Saved products", <Cards list={detailed.filter((p) => load("neon-wishlist").includes(p.id))} empty="Nothing saved yet. Tap a heart in the product filters." />],
+    cart: ["Your cart", <Cart />],
+    saved: ["Your cart", <Cart />],
     signin: ["Sign in", <SignIn />],
     register: ["Create account", join("buyer")],
     about: ["About NEON", <><p className="intro">NEON is an international export and import marketplace where buyers discover products, compare suppliers and send enquiries.</p>{join("partner")}</>],

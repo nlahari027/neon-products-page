@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { Heart } from "lucide-react";
+import SaveButton from "./SaveButton";
 import Reveal from "./Reveal";
 import EnquiryModal from "./EnquiryModal";
 import { detailed } from "../data/details";
 import Gallery from "./Gallery";
 import { hsCodes } from "../data/business";
+import { toggleSaved, useSaved } from "../lib/saved";
 import "./Explorer.css";
 
 const unique = (key) => [...new Set(detailed.map((p) => p[key]))];
@@ -26,7 +27,7 @@ export default function Explorer() {
   const [sort, setSort] = useState("name");
   const [id, setId] = useState(1);
   const [compare, setCompare] = useState([]);
-  const [wish, setWish] = useState(() => load("neon-wishlist"));
+  const wish = useSaved();
   const [recent, setRecent] = useState(() => load("neon-recent-products"));
   const [subject, setSubject] = useState(null);
 
@@ -47,10 +48,6 @@ export default function Explorer() {
     save("neon-compare-history", [entry, ...load("neon-compare-history").filter((h) => h !== entry)].slice(0, 5));
   }, [compare]);
 
-  const toggleWish = (productId) => {
-    const next = wish.includes(productId) ? wish.filter((x) => x !== productId) : [...wish, productId];
-    setWish(next); save("neon-wishlist", next);
-  };
   const preview = (productId) => {
     setId(productId); remember(productId);
     document.getElementById("preview").scrollIntoView();
@@ -112,9 +109,7 @@ export default function Explorer() {
               <label><input type="checkbox" checked={compare.includes(x.id)} disabled={!compare.includes(x.id) && compare.length === 4}
                 onChange={() => setCompare(compare.includes(x.id) ? compare.filter((c) => c !== x.id) : [...compare, x.id])} /> Compare</label>
               <button className="btn" onClick={() => preview(x.id)}>Preview</button>
-              <button className="heart" aria-label={`Save ${x.name}`} aria-pressed={wish.includes(x.id)} onClick={() => toggleWish(x.id)}>
-                <Heart size={20} fill={wish.includes(x.id) ? "currentColor" : "none"} />
-              </button>
+              <SaveButton id={x.id} />
             </li>
           ))}
         </ul>
@@ -143,6 +138,7 @@ export default function Explorer() {
             <p>{p.description}</p>
             <Facts rows={[["Specifications", p.spec], ["Origin", p.origin], ["Supplier", p.supplier], ["Packaging", p.packaging], ["Availability", p.availability]]} />
             <button className="btn solid" onClick={() => setSubject(`Quotation for ${p.name}`)}>Request quotation</button>
+            <SaveButton id={p.id} />
           </div>
         </div>
       </Reveal>
@@ -177,10 +173,10 @@ export default function Explorer() {
 
       <Reveal id="wishlist">
         <h2>Wishlist</h2>
-        {saved.length === 0 ? <p>Tap a heart in the filter results to save a product.</p> : (
+        {saved.length === 0 ? <p>Use “Save for later” on any product to save a product.</p> : (
           <>
             <ul className="results">{saved.map((x) => (
-              <li key={x.id}><strong>{x.name}</strong><button className="btn" onClick={() => preview(x.id)}>Preview</button><button className="btn" onClick={() => toggleWish(x.id)}>Remove</button></li>
+              <li key={x.id}><strong>{x.name}</strong><button className="btn" onClick={() => preview(x.id)}>Preview</button><button className="btn" onClick={() => toggleSaved(x.id)}>Remove</button></li>
             ))}</ul>
             <button className="btn solid" onClick={() => setSubject(saved.map((x) => x.name).join(", "))}>Enquire about saved products</button>
           </>

@@ -1,3 +1,5 @@
+import SaveButton from "./SaveButton";
+
 export default function ProductCard({ product, note, onView, onQuote }) {
   const { Icon, image, name } = product;
   return (
@@ -18,6 +20,7 @@ export default function ProductCard({ product, note, onView, onQuote }) {
         <div className="card-actions">
           <button className="btn solid" onClick={() => onQuote(product)}>Request a Quote</button>
           <button className="btn" onClick={() => onView(product)}>View Details</button>
+          <SaveButton id={product.id} />
         </div>
       </div>
     </article>

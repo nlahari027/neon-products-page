@@ -16,7 +16,7 @@ const FLAGS = {
 const NAMES = { IN: "India", US: "United States", AE: "UAE", GB: "United Kingdom", DE: "Germany", CN: "China", JP: "Japan" };
 
 export default function CountryPicker() {
-  const [code, setCode] = useState("IN");
+  const [code, setCode] = useState(() => { try { const c = localStorage.getItem("neon-country"); return FLAGS[c] ? c : "IN"; } catch { return "IN"; } });
   const [open, setOpen] = useState(false);
   return (
     <div className="country" onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}>
@@ -25,7 +25,7 @@ export default function CountryPicker() {
       </button>
       {open && (
         <ul>{Object.keys(FLAGS).map((c) => (
-          <li key={c}><button onClick={() => { setCode(c); setOpen(false); }}>{FLAGS[c]} {NAMES[c]}</button></li>
+          <li key={c}><button onClick={() => { setCode(c); setOpen(false); try { localStorage.setItem("neon-country", c); } catch { /* storage unavailable */ } }}>{FLAGS[c]} {NAMES[c]}</button></li>
         ))}</ul>
       )}
     </div>
