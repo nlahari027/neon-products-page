@@ -8,6 +8,12 @@ import { startTranslator } from "./lib/language";
 import { startValidation } from "./lib/validate";
 import "./lib/tilt";
 import "./lib/fx";
+import "./responsive.css";
+
+// Without this tag, phones draw the page at desktop width.
+if (!document.querySelector('meta[name="viewport"]')) {
+  document.head.insertAdjacentHTML("beforeend", '<meta name="viewport" content="width=device-width, initial-scale=1">');
+}
 
 // Broken photo: try the .svg illustration, then draw a named tile.
 document.addEventListener("error", (e) => {

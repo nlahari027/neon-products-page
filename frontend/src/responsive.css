@@ -1,0 +1,112 @@
+/* Loaded last, so these rules cover every screen size. */
+img,video,canvas{max-width:100%}
+input,select,textarea{min-width:0;max-width:100%}
+body{overflow-wrap:break-word}
+.card,.card-body,.info,.grid>*,.info-grid>*,.facts>*,.preview>*{min-width:0}
+.topbar-inner{flex-wrap:wrap;padding-block:10px;row-gap:10px}
+.toast{white-space:normal;width:max-content;max-width:92vw}
+.modal{max-height:90dvh;overflow-y:auto}
+.country ul{max-height:60dvh;overflow-y:auto;max-width:90vw}
+[dir="rtl"] .country ul{right:auto;left:0}
+.to-top{bottom:calc(20px + env(safe-area-inset-bottom))}
+
+@media(max-width:700px){
+  .topbar-inner{justify-content:center;column-gap:10px}
+  .country ul{position:fixed;inset:auto 5vw 12px;top:auto}
+  .cart-row>div{min-width:calc(100% - 110px)}
+  .cart-row>.btn,.cart-row>label{flex:1 1 130px;text-align:center}
+  .cart-row input{width:100%}
+  th,td{min-width:120px;padding:8px}
+}
+@media(max-width:420px){
+  .search-actions .with-file{border-left:1px solid var(--line)}
+  .ctas>*{flex:1;text-align:center}
+  .buy .btn{flex:1 1 100%}
+  .page,.section{overflow-wrap:anywhere}
+}
+@media(max-width:340px){.cats{grid-template-columns:1fr}.topbar .create{width:100%;text-align:center}}
+/* Phones and tablets: bigger tap targets, and no zoom when a field is focused on iOS. */
+@media(pointer:coarse){
+  input,select,textarea{font-size:16px!important}
+  .btn,.cta,.quicknav a,.search-actions button,.footer-grid a,.thumbs button{min-height:44px}
+}
+/* Phones held sideways. */
+@media(max-height:500px) and (orientation:landscape){.hero{padding:20px 0}.hero .card-media,.preview .card-media{min-height:180px}}
+/* Large monitors and TVs. */
+@media(min-width:1800px){.wrap{width:min(1700px,90%)}}
+@media(min-width:2500px){body{zoom:1.35}}
+
+/* Phone layout: two-row header, one-row tabs and search tools. */
+@media(max-width:600px){
+  .hero{padding:16px 0 24px}
+  .hero .tabs{flex-wrap:nowrap;gap:4px;margin-bottom:12px}
+  .hero .tabs button{flex:1 0 auto;min-width:0;white-space:nowrap;font-size:clamp(10px,3.1vw,14px);padding:6px clamp(4px,1.6vw,10px)}
+  .hero .searchbox{padding:10px;border-radius:20px}
+  .hero .search-row input{padding-left:6px}
+  .hero .search-actions{flex-wrap:nowrap;gap:6px;margin-top:8px}
+  .hero .search-actions button:not(.search-btn){flex:1;min-width:0;justify-content:center;gap:5px;padding:6px 4px;font-size:clamp(10px,3vw,13px);line-height:1.2;border:1px solid var(--line)}
+  .hero .search-actions .search-btn{flex:none;width:44px;height:44px;padding:0;margin:0;justify-content:center;gap:0;font-size:0;border-radius:50%}
+  .hero .status{margin:4px 0;min-height:18px}
+  .hero h1{font-size:22px;margin-top:4px}
+  .hero .lead{font-size:14px;margin:6px 0 14px}
+  .hero .ctas{gap:8px;flex-wrap:nowrap}
+  .hero .cta{padding:9px 8px;font-size:13px}
+}
+@media(max-width:300px){.hero .tabs{flex-wrap:wrap}}
+/* Compact product cards on phones. */
+@media(min-width:301px) and (max-width:600px){
+  .card .card-body{padding:12px;gap:8px}
+  .card .card-body dl{grid-template-columns:1fr 1fr;gap:6px}
+  .card dd{padding:6px 8px}
+  .card-actions>.btn{flex:1;text-align:center;justify-content:center}
+  .card .buy .btn{flex:1 1 0;font-size:12px;padding-inline:4px}
+}
+
+/* Phones and tablets: aligned header grid and every navigation link visible. Laptops are unchanged. */
+@media(max-width:900px){
+  header .topbar-inner{display:grid;grid-template-columns:auto auto 1fr auto auto;gap:8px 6px;align-items:center;padding-block:10px;min-height:0}
+  header .topbar-inner>*{margin:0;min-height:36px;height:36px;font-size:12px;white-space:nowrap}
+  header .home{grid-area:1/1;width:36px}
+  header .topbar-inner>.country{grid-area:1/2}
+  header .signin{grid-area:1/4}
+  header .create{grid-area:1/5}
+  header .cart{grid-area:2/4}
+  header .locale{grid-area:2/5}
+  header .country .pill{height:36px;padding:0 8px;gap:4px;font-size:12px}
+  header .signin,header .cart,header .locale,header .create{display:flex;align-items:center;justify-content:center;gap:4px;padding:0 10px;border-radius:30px}
+  header .signin svg,header .locale svg{width:16px;height:16px;flex:none}
+  header .locale select{min-width:0;font-size:12px!important}
+
+  header .subnav-inner{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;padding:8px 0;min-height:0;overflow:visible;white-space:normal}
+  header .subnav-group{display:contents}
+  header .subnav-group a{grid-column:span 3;display:flex;justify-content:center;align-items:center;text-align:center;gap:4px;min-height:36px;padding:4px;font-size:11px;line-height:1.2;border:1px solid var(--line)}
+  header .subnav-group.left a{grid-column:span 4}
+
+  .quicknav{position:static;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px 4%;overflow:visible;white-space:normal}
+  .quicknav a{display:flex;justify-content:center;align-items:center;text-align:center;min-height:36px;padding:4px;font-size:11px;line-height:1.2}
+  .quicknav a:last-child{grid-column:span 2}
+}
+@media(max-width:600px){
+  .quicknav{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:360px){
+  header .topbar-inner{column-gap:4px}
+  header .topbar-inner>.signin,header .topbar-inner>.create,header .topbar-inner>.locale{padding:0 6px;font-size:10px}
+  header .country small{display:none}
+  header .signin svg{display:none}
+}
+@media(max-width:900px){
+  header .topbar-inner>.locale{width:0;min-width:100%;padding:0 6px}
+  header .locale select{flex:1;width:100%;text-overflow:ellipsis}
+}
+@media(max-width:420px){
+  header .topbar-inner>.home{width:34px}
+  header .topbar-inner>.signin,header .topbar-inner>.create{font-size:11px;padding:0 9px}
+  header .signin svg,header .locale svg{display:none}
+  header .country .pill{padding:0 6px;font-size:11px}
+  header .country small{font-size:10px}
+  header .locale select{font-size:11px!important;text-align:center}
+}
+@media(max-width:360px){
+  header .topbar-inner>.signin,header .topbar-inner>.create{font-size:10px;padding:0 6px}
+}
